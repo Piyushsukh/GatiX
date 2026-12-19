@@ -1,22 +1,25 @@
-
 package com.gatix.presentation.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.ConfirmationNumber
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.*
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 
 enum class MainTab {
     HOME,
     EXPLORE,
     LIVE,
-    BOOKINGS,
-    PROFILE
+    BOOKINGS
 }
 
 data class BottomNavItem(
@@ -27,14 +30,9 @@ data class BottomNavItem(
 
 val bottomNavItems = listOf(
     BottomNavItem("Home", Icons.Default.Home, MainTab.HOME),
-    BottomNavItem("Explore", Icons.Default.Search, MainTab.EXPLORE),
-    BottomNavItem("Live", Icons.Default.Map, MainTab.LIVE),
-    BottomNavItem(
-        "Bookings",
-        Icons.Default.ConfirmationNumber,
-        MainTab.BOOKINGS
-    ),
-    BottomNavItem("Profile", Icons.Default.Person, MainTab.PROFILE)
+    BottomNavItem("Explore", Icons.Default.Explore, MainTab.EXPLORE),
+    BottomNavItem("Live", Icons.Default.LocationOn, MainTab.LIVE),
+    BottomNavItem("Bookings", Icons.Default.ConfirmationNumber, MainTab.BOOKINGS)
 )
 
 @Composable
@@ -43,10 +41,10 @@ fun GatiXBottomNavigation(
     onNavigate: (MainTab) -> Unit
 ) {
     NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 4.dp
     ) {
         bottomNavItems.forEach { item ->
-
             NavigationBarItem(
                 selected = selectedTab == item.tab,
                 onClick = { onNavigate(item.tab) },
@@ -57,14 +55,17 @@ fun GatiXBottomNavigation(
                     )
                 },
                 label = {
-                    Text(item.title)
+                    Text(
+                        text = item.title,
+                        style = MaterialTheme.typography.labelSmall
+                    )
                 },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.primary.copy(
-                        alpha = 0.12f
-                    )
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
                 )
             )
         }
