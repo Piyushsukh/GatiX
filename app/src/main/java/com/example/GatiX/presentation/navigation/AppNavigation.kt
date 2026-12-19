@@ -1,15 +1,30 @@
 package com.gatix.presentation.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -41,6 +56,7 @@ fun AppNavigation() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val selectedTab = currentDestination.toMainTab()
+    val showChrome = selectedTab != null
 
     fun navigateToTab(route: Any) {
         navController.navigate(route) {
@@ -52,41 +68,19 @@ fun AppNavigation() {
         }
     }
 
-    Scaffold(
-        bottomBar = {
-            if (selectedTab != null) {
-                GatiXBottomNavigation(
-                    selectedTab = selectedTab,
-                    onNavigate = { tab ->
-                        when (tab) {
-                            MainTab.HOME -> navigateToTab(Home)
-                            MainTab.EXPLORE -> navigateToTab(Explore)
-                            MainTab.LIVE -> navigateToTab(LiveTracking)
-                            MainTab.BOOKINGS -> navigateToTab(Bookings)
-                        }
-                    }
-                )
-            }
-        },
-        floatingActionButton = {
-            if (selectedTab != null) {
-                FloatingActionButton(
-                    onClick = { navController.navigate(AiAssistant) },
-                    containerColor = AssistantColor,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AutoAwesome,
-                        contentDescription = "Open GatiX AI Assistant"
-                    )
-                }
-            }
-        }
-    ) { innerPadding ->
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
         NavHost(
             navController = navController,
             startDestination = Home,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.fillMaxSize(),
+            enterTransition = { fadeIn(tween(200)) },
+            exitTransition = { fadeOut(tween(150)) },
+            popEnterTransition = { fadeIn(tween(200)) },
+            popExitTransition = { fadeOut(tween(150)) }
         ) {
             composable<Home> {
                 HomeScreen(
@@ -172,6 +166,7 @@ fun AppNavigation() {
                 val args = entry.toRoute<LiveTrackingDetail>()
                 LiveTrackingScreen(
                     initialTrainNumber = args.trainNumber,
+                    showBottomBarPadding = false,
                     onOpenTrainDetails = { trainNo -> navController.navigate(TrainDetails(trainNo)) },
                     onOpenStationDetails = { code -> navController.navigate(StationDetails(code)) },
                     onOpenFullMap = { trainNo -> navController.navigate(RailwayMap(trainNo)) }
@@ -243,6 +238,46 @@ fun AppNavigation() {
             composable<LocomotiveCatalog> {
                 LocomotiveCatalogScreen(onBack = { navController.popBackStack() })
             }
+        }
+
+        AnimatedVisibility(
+            visible = showChrome,
+            modifier = Modifier.align(Alignment.BottomEnd),
+            enter = scaleIn(tween(180)) + fadeIn(tween(180)),
+            exit = scaleOut(tween(140)) + fadeOut(tween(140))
+        ) {
+            FloatingActionButton(
+                onClick = { navController.navigate(AiAssistant) },
+                modifier = Modifier
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(end = 16.dp, bottom = 96.dp),
+                containerColor = AssistantColor,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            ) {
+                Icon(
+                    imageVector = Icons.Default.AutoAwesome,
+                    contentDescription = "Open GatiX AI Assistant"
+                )
+            }
+        }
+
+        AnimatedVisibility(
+            visible = showChrome,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically(tween(200)) { it } + fadeIn(tween(180)),
+            exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(150))
+        ) {
+            GatiXBottomNavigation(
+                selectedTab = selectedTab ?: MainTab.HOME,
+                onNavigate = { tab ->
+                    when (tab) {
+                        MainTab.HOME -> navigateToTab(Home)
+                        MainTab.EXPLORE -> navigateToTab(Explore)
+                        MainTab.LIVE -> navigateToTab(LiveTracking)
+                        MainTab.BOOKINGS -> navigateToTab(Bookings)
+                    }
+                }
+            )
         }
     }
 }

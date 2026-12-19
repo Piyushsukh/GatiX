@@ -1,8 +1,8 @@
 package com.gatix.presentation.booking
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +35,7 @@ import com.gatix.presentation.components.GatiXCard
 import com.gatix.presentation.components.SectionHeader
 import com.gatix.presentation.components.formatInr
 import com.gatix.presentation.components.formatJourneyDate
+import com.gatix.presentation.navigation.mainTabContentPadding
 import com.gatix.presentation.theme.StatusOrange
 
 @Composable
@@ -48,8 +49,10 @@ fun BookingsScreen(
     val bookings = uiState.bookings
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = mainTabContentPadding(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {

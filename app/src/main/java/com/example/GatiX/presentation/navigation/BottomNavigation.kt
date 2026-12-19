@@ -1,5 +1,10 @@
 package com.gatix.presentation.navigation
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.Explore
@@ -14,6 +19,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+
+@Composable
+fun mainTabContentPadding(includeBottomBar: Boolean = true): PaddingValues {
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomBarHeight = if (includeBottomBar) 80.dp else 0.dp
+    return PaddingValues(
+        start = 16.dp,
+        end = 16.dp,
+        top = 16.dp + statusTop,
+        bottom = 16.dp + navBottom + bottomBarHeight
+    )
+}
 
 enum class MainTab {
     HOME,

@@ -1,8 +1,8 @@
 package com.gatix.presentation.liveTracking
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,6 +36,7 @@ import com.gatix.presentation.components.StatusChip
 import com.gatix.presentation.components.TrainStatus
 import com.gatix.presentation.components.formatShortTime
 import com.gatix.presentation.map.components.RailwayMapCanvas
+import com.gatix.presentation.navigation.mainTabContentPadding
 import com.gatix.presentation.theme.StatusGreen
 import com.gatix.presentation.theme.StatusOrange
 import kotlin.math.roundToInt
@@ -43,6 +44,7 @@ import kotlin.math.roundToInt
 @Composable
 fun LiveTrackingScreen(
     initialTrainNumber: String = "",
+    showBottomBarPadding: Boolean = true,
     onOpenTrainDetails: (String) -> Unit,
     onOpenStationDetails: (String) -> Unit,
     onOpenFullMap: (String) -> Unit,
@@ -57,8 +59,10 @@ fun LiveTrackingScreen(
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = mainTabContentPadding(includeBottomBar = showBottomBarPadding),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {

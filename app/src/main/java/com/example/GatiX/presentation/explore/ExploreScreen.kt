@@ -1,8 +1,8 @@
 package com.gatix.presentation.explore
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +39,7 @@ import com.gatix.presentation.components.SectionHeader
 import com.gatix.presentation.components.StatusChip
 import com.gatix.presentation.components.TrainStatus
 import com.gatix.presentation.components.startOfTodayMillis
+import com.gatix.presentation.navigation.mainTabContentPadding
 
 @Composable
 fun ExploreScreen(
@@ -52,8 +53,10 @@ fun ExploreScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = mainTabContentPadding(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
