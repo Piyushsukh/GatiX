@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,11 +41,17 @@ class MainActivity : ComponentActivity() {
 fun GatiXApp() {
     var showSplash by remember { mutableStateOf(true) }
 
-    if (showSplash) {
-        AnimatedSplashScreen(
-            onAnimationFinished = { showSplash = false }
-        )
-    } else {
-        AppNavigation()
+    Crossfade(
+        targetState = showSplash,
+        animationSpec = tween(durationMillis = 450),
+        label = "SplashTransition"
+    ) { showingSplash ->
+        if (showingSplash) {
+            AnimatedSplashScreen(
+                onAnimationFinished = { showSplash = false }
+            )
+        } else {
+            AppNavigation()
+        }
     }
 }
